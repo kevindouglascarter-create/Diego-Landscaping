@@ -135,45 +135,47 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
       width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+      background: #000000;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body {
+      position: fixed;
+      inset: 0;
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
       height: 100dvh;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #000000;
       color: #FFFFFF;
       font-family: 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
       -webkit-text-size-adjust: 100%;
       text-size-adjust: 100%;
-    }
-
-    /* iPhone Safari Swipe-to-Shrink Compact Bar */
-    html.alz-ios,
-    html.alz-ios body {
-      height: auto;
-      overflow-x: clip;
-      overflow-y: visible;
-    }
-
-    html.alz-ios body {
-      min-height: calc(100lvh + 40px);
+      touch-action: manipulation;
     }
 
     .alz-app {
+      position: fixed;
+      inset: 0;
       width: 100%;
+      height: 100%;
       height: 100dvh;
       display: flex;
       flex-direction: column;
       overflow: hidden;
+      overscroll-behavior: none;
       background: #000000;
-      position: relative;
-    }
-
-    html.alz-ios .alz-app {
-      position: sticky;
-      top: 0;
-      height: 100dvh;
     }
 
     /* 3D Flip Stage */
@@ -440,6 +442,7 @@
       scrollbar-width: none;
       -ms-overflow-style: none;
       -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
     }
 
     #galleryThumbsScroll::-webkit-scrollbar {
@@ -504,12 +507,23 @@
       justify-content: center;
       text-align: center;
       padding: 16px 24px;
-      overflow-y: auto;
+      overflow: hidden;
       background: var(--back);
     }
 
     html.alz-m .alz-quote-body {
       padding: 14px 18px;
+    }
+
+    .alz-quote-inner {
+      width: 100%;
+      max-width: 100%;
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center center;
     }
 
     .alz-quote-heading {
@@ -1185,43 +1199,45 @@
                 <header class="alz-topband">
                   <h2 class="alz-topband-title" id="quoteTopTitle">Diego Landscaping</h2>
                 </header>
-                <div class="alz-quote-body">
-                  <h3 class="alz-quote-heading">Get a Free Quote</h3>
-                  <p class="alz-quote-subtitle" id="quoteSubtitle"></p>
+                <div class="alz-quote-body" id="quoteBody">
+                  <div class="alz-quote-inner" id="quoteInner">
+                    <h3 class="alz-quote-heading">Get a Free Quote</h3>
+                    <p class="alz-quote-subtitle" id="quoteSubtitle"></p>
 
-                  <div class="alz-quote-actions">
-                    <a class="alz-action-item" id="quoteCallBtn" href="tel:+18652002691">
-                      <span class="alz-action-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-                        </svg>
-                      </span>
-                      <span class="alz-action-label">Call</span>
-                    </a>
+                    <div class="alz-quote-actions">
+                      <a class="alz-action-item" id="quoteCallBtn" href="tel:+18652002691">
+                        <span class="alz-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                          </svg>
+                        </span>
+                        <span class="alz-action-label">Call</span>
+                      </a>
 
-                    <a class="alz-action-item" id="quoteTextBtn" href="sms:+18654065523">
-                      <span class="alz-action-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                        </svg>
-                      </span>
-                      <span class="alz-action-label">Text</span>
-                    </a>
+                      <a class="alz-action-item" id="quoteTextBtn" href="sms:+18654065523">
+                        <span class="alz-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                          </svg>
+                        </span>
+                        <span class="alz-action-label">Text</span>
+                      </a>
 
-                    <button type="button" class="alz-action-item" id="quoteAreaBtn">
-                      <span class="alz-action-circle">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                          <circle cx="12" cy="10" r="3"/>
-                        </svg>
-                      </span>
-                      <span class="alz-action-label">Area</span>
-                    </button>
+                      <button type="button" class="alz-action-item" id="quoteAreaBtn">
+                        <span class="alz-action-circle">
+                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                          </svg>
+                        </span>
+                        <span class="alz-action-label">Area</span>
+                      </button>
+                    </div>
+
+                    <p class="alz-quote-hours" id="quoteHours"></p>
+                    <div class="alz-quote-divider" aria-hidden="true"></div>
+                    <p class="alz-quote-badge" id="quoteBadge"></p>
                   </div>
-
-                  <p class="alz-quote-hours" id="quoteHours"></p>
-                  <div class="alz-quote-divider" aria-hidden="true"></div>
-                  <p class="alz-quote-badge" id="quoteBadge"></p>
                 </div>
               </div>
 
@@ -1298,7 +1314,7 @@
         <button type="button" class="alz-nav-btn" id="navServicesBtn" aria-label="Services">
           <span class="alz-nav-circle">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path fill-rule="evenodd" clip-rule="evenodd" d="M9 2.5h6a1.5 1.5 0 0 1 1.5 1.5v.5H18a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h1.5V4A1.5 1.5 0 0 1 9 2.5Zm.5 2v1h5v-1h-5ZM7.5 9.5a.9.9 0 0 0 0 1.8h9a.9.9 0 0 0 0-1.8h-9Zm0 3.6a.9.9 0 0 0 0 1.8h9a.9.9 0 0 0 0-1.8h-9Zm0 3.6a.9.9 0 0 0 0 1.8h6a.9.9 0 0 0 0-1.8h-6Z"/>
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M9 2a1.5 1.5 0 0 0-1.5 1.5v.7H6.5a2 2 0 0 0-2 2v13.3a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V6.2a2 2 0 0 0-2-2h-1v-.7A1.5 1.5 0 0 0 15 2H9Zm0 1.6h6v1.6H9V3.6Zm2 12.9-3.1-3.1 1.4-1.4 1.7 1.7 3.7-3.7 1.4 1.4-5.1 5.1Z"/>
             </svg>
           </span>
           <span class="alz-nav-label">Services</span>
@@ -1427,6 +1443,8 @@
         galleryCounter: document.getElementById('galleryCounter'),
         galleryThumbsScroll: document.getElementById('galleryThumbsScroll'),
         galleryThumbsInner: document.getElementById('galleryThumbsInner'),
+        quoteBody: document.getElementById('quoteBody'),
+        quoteInner: document.getElementById('quoteInner'),
         quoteSubtitle: document.getElementById('quoteSubtitle'),
         quoteCallBtn: document.getElementById('quoteCallBtn'),
         quoteTextBtn: document.getElementById('quoteTextBtn'),
@@ -1512,6 +1530,27 @@
         });
       }
 
+      /* Auto-fit Quote Content Inside Locked Viewport (Zero Scrollbars, Zero Clipping) */
+      function fitQuoteBody() {
+        var body = els.quoteBody;
+        var inner = els.quoteInner;
+        if (!body || !inner) return;
+        inner.style.transform = '';
+        var style = window.getComputedStyle(body);
+        var padY = (parseFloat(style.paddingTop) || 0) + (parseFloat(style.paddingBottom) || 0);
+        var padX = (parseFloat(style.paddingLeft) || 0) + (parseFloat(style.paddingRight) || 0);
+        var availH = body.clientHeight - padY;
+        var availW = body.clientWidth - padX;
+        if (availH <= 0 || availW <= 0) return;
+        var contentH = inner.scrollHeight;
+        var contentW = inner.scrollWidth;
+        if (contentH <= 0 || contentW <= 0) return;
+        var scale = Math.min(1, availH / contentH, availW / contentW);
+        if (scale < 0.995) {
+          inner.style.transform = 'scale(' + Math.max(0.45, scale).toFixed(4) + ')';
+        }
+      }
+
       /* 3D Flip Transition (220ms ease-in + 220ms ease-out) */
       function flipToFace(targetFace, targetSlideIndex) {
         if (state.isFlipping) return;
@@ -1553,6 +1592,7 @@
             state.isFlipping = false;
             if (goingToBack) {
               fitTopbandTitles();
+              fitQuoteBody();
               if (state.slideIndex === 1) {
                 renderGalleryPhoto();
               }
@@ -1624,6 +1664,7 @@
           });
         }
         fitTopbandTitles();
+        window.requestAnimationFrame(fitQuoteBody);
       }
 
       function navigateToPage(page) {
@@ -1806,13 +1847,30 @@
         }
       });
 
+      /* Screen Lock Safeguard for iOS Safari / Touch Devices */
+      document.addEventListener('touchmove', function (e) {
+        if (els.areaModalBackdrop && els.areaModalBackdrop.classList.contains('is-open')) {
+          return;
+        }
+        var target = e.target;
+        if (target && target.closest) {
+          var thumbs = target.closest('#galleryThumbsScroll');
+          if (thumbs && thumbs.scrollWidth > thumbs.clientWidth) {
+            return;
+          }
+        }
+        e.preventDefault();
+      }, { passive: false });
+
       var resizeTimer = null;
       function handleViewportChange() {
+        window.scrollTo(0, 0);
         if (typeof window.__syncAlzClasses === 'function') {
           window.__syncAlzClasses();
         }
         syncNavState();
         fitTopbandTitles();
+        fitQuoteBody();
         if (state.face === 'back' && state.slideIndex === 1) {
           renderGalleryPhoto();
           centerActiveThumb(false);
@@ -1833,7 +1891,10 @@
       });
 
       if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitTopbandTitles);
+        document.fonts.ready.then(function () {
+          fitTopbandTitles();
+          fitQuoteBody();
+        });
       }
 
       /* Init */
@@ -1843,6 +1904,7 @@
       goToSlide(0, false);
       syncNavState();
       fitTopbandTitles();
+      fitQuoteBody();
     })();
   </script>
 </body>
