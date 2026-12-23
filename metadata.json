@@ -1,0 +1,6 @@
+{
+  "name": "Diego Landscaping",
+  "description": "Diego Landscaping provides commercial and residential lawn care, mowing, sod, mulching, hedge trimming, garden beds, edging, stone work, and clean up in Knoxville, TN. Call (865) 200-2691 for free estimates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
